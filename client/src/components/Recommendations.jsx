@@ -31,7 +31,7 @@ const Recommendations = () => {
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>✨ Рекомендуем специально для вас</h2>
+      <h2 style={styles.title}> Рекомендуем специально для вас</h2>
       <div style={styles.grid}>
         {products.map(product => (
           <ProductCard key={product.id} product={product} />

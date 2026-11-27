@@ -108,13 +108,24 @@ const ProductPage = () => {
         <div style={styles.infoBox}>
           <h1 style={styles.title}>{product.name}</h1>
           <p style={styles.price}>{product.price} BYN</p>
+          
           <p style={{ color: product.stock_quantity > 0 ? '#27ae60' : '#e74c3c', fontWeight: 'bold', fontSize: '18px' }}>
             {product.stock_quantity > 0 ? `В наличии: ${product.stock_quantity} шт.` : 'Нет в наличии'}
           </p>
+          
           <p style={styles.description}>{product.description}</p>
-          <button onClick={handleAddToCart} style={styles.addToCartBtn} className="btn-hover-effect">
-            Добавить в корзину
-          </button>
+          
+          {/* Показываем кнопку только покупателям */}
+          {user?.role === 'user' && (
+            <button 
+              onClick={handleAddToCart} 
+              style={styles.addToCartBtn} 
+              className="btn-hover-effect"
+              disabled={product.stock_quantity === 0}
+            >
+              {product.stock_quantity === 0 ? 'Нет в наличии' : 'Добавить в корзину'}
+            </button>
+          )}
         </div>
       </div>
 

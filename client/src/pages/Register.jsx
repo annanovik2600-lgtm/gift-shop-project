@@ -51,8 +51,8 @@ const Register = () => {
           <label>Кто вы?</label>
           <select name="role" value={formData.role} onChange={handleChange} style={styles.input}>
             <option value="user">Покупатель</option>
-            <option value="admin">Администратор (для теста)</option>
-            <option value="supplier">Поставщик (для теста)</option>
+            <option value="admin">Администратор</option>
+            <option value="supplier">Поставщик</option>
           </select>
 
           <button type="submit" style={styles.button}>Зарегистрироваться</button>

@@ -63,13 +63,19 @@ const ProductCard = ({ product }) => {
         <p style={styles.description}>{product.description}</p>
         <div style={styles.footer}>
           <span style={styles.price}>{product.price} BYN</span>
-          <button 
-            onClick={handleAddToCart} 
-            style={styles.button} 
-            className="btn-hover-effect"
-          >
-            В корзину
-          </button>
+{/* Показываем кнопку только покупателю */}
+{(() => {
+  const user = JSON.parse(localStorage.getItem('user'));
+  return user?.role === 'user' ? (
+    <button 
+      onClick={handleAddToCart} 
+      style={styles.button} 
+      className="btn-hover-effect"
+    >
+      В корзину
+    </button>
+  ) : null;
+})()}
         </div>
       </div>
       
