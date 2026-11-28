@@ -95,6 +95,8 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+      width: '100%', // <-- Добавьте это
+  maxWidth: '100%',
     border: '1px solid rgba(255, 255, 255, 0.5)',
   },
   imagePlaceholder: {

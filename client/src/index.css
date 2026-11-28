@@ -80,3 +80,52 @@ nav a:hover {
   from { transform: translateX(100%); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
 }
+
+/* ===== АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ ===== */
+
+/* Для экранов меньше 1024px (планшеты) */
+@media (max-width: 1024px) {
+  h1 { font-size: 28px !important; }
+  h2 { font-size: 24px !important; }
+}
+
+/* Для экранов меньше 768px (телефоны) */
+@media (max-width: 768px) {
+  /* Шапка сайта становится вертикальной */
+  header {
+    flex-direction: column !important;
+    padding: 10px !important;
+    gap: 10px;
+  }
+  
+  nav {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px;
+  }
+
+  /* Все контейнеры становятся на всю ширину */
+  .container, main {
+    padding: 10px !important;
+    max-width: 100% !important;
+  }
+
+  /* Сетка товаров перестраивается в 2 колонки */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Для экранов меньше 480px (маленькие телефоны) */
+@media (max-width: 480px) {
+  /* Сетка товаров в 1 колонку */
+  .products-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Уменьшаем шрифты */
+  h1 { font-size: 24px !important; }
+  h2 { font-size: 20px !important; }
+  p, a, button { font-size: 14px !important; }
+}

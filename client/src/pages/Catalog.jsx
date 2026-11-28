@@ -91,7 +91,7 @@ const Catalog = () => {
         <p style={{ textAlign: 'center', fontSize: '18px', marginTop: '40px' }}>По вашему запросу ничего не найдено 😢</p>
       ) : (
         <>
-          <div style={styles.grid}>
+          <div style={styles.grid} className="products-grid">
             {currentItems.map(product => (
               <ProductCard key={product.id} product={product} />
             ))}
